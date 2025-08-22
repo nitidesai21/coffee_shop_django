@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Menu</title>
+    {% load static %}
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #f8e8d2 0%, #f3f3f3 100%);
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #6b3e26;
+            margin-top: 40px;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            font-family: 'Pacifico', cursive, Arial, sans-serif;
+        }
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+        .menu-card {
+            border: none;
+            border-radius: 18px;
+            width: 240px;
+            padding: 24px 18px;
+            box-shadow: 0 4px 24px #d6c3b3;
+            text-align: center;
+            background: #fff;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 8px 32px #c2a68a;
+        }
+        .menu-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px #e6d5c3;
+            border: 3px solid #f8e8d2;
+        }
+        .menu-card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.3rem;
+            color: #6b3e26;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .menu-card p {
+            margin: 5px 0;
+            color: #7a5c3a;
+            font-size: 1rem;
+        }
+        .menu-card .price {
+            font-weight: bold;
+            color: #b97a56;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .menu-card::after {
+            content: "☕";
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 1.5rem;
+            color: #e6d5c3;
+            opacity: 0.7;
+        }
+        @media (max-width: 700px) {
+            .menu-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Coffee Menu</h1>
+    <div class="menu-container">
+    {% for coffee in coffees %}
+        <div class="menu-card">
+            {% if coffee.image %}
+                <img src="{{ coffee.image.url }}" alt="{{ coffee.name }}">
+            {% else %}
+                <img src="{% static 'default_coffee.jpg' %}" alt="Coffee Image">
+            {% endif %}
+            <h3>{{ coffee.name }}</h3>
+            <p>Price: ₹{{ coffee.price }}</p>
+            <p>Quantity: {{ coffee.quantity }}</p>
+        </div>
+    {% empty %}
+        <p>No coffee inventory available.</p>
+    {% endfor %}
+</div>
+

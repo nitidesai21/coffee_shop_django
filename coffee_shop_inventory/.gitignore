@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+*.log
+
+# Django
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.env
+.env
+/static/
+/media/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# OneDrive temp files
+~$*
+
+# Migrations
+*/migrations/
+!*/migrations/__init__.py
+
+# Node (if any frontend)
+node_modules/
+npm-debug.log*
+
+# Others
+*.bak
+*.swp
+*.swo
